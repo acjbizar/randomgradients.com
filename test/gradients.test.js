@@ -4,7 +4,10 @@ var assert = require("assert");
 var fs = require("fs");
 var vm = require("vm");
 var path = require("path");
-var source = fs.readFileSync(path.join(__dirname, "../www/gradients.js"), "utf8");
+var html = fs.readFileSync(path.join(__dirname, "../www/index.html"), "utf8");
+var match = html.match(/<script id="gradient-script">([\s\S]*?)<\/script>/);
+assert.ok(match, "Inline gradient script is present");
+var source = match[1];
 
 function run(values, supported) {
     var index = 0;
